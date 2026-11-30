@@ -20,10 +20,10 @@ for the exact solution. The hardware work comprises 27 confirmation jobs on `ibm
 
 | Path | Contents |
 | --- | --- |
-| `Quantum_Diffusion_Master.ipynb` | The only source file: problem construction, the HHL, QSVT, and VQLS implementations, the operator-level acceptance test, compilation, tomography, the calibration-based prediction models, the analysis, and every figure and table. |
+| `Quantum_Diffusion_Master.ipynb` | The source of all code: problem construction, the HHL, QSVT, and VQLS implementations, the operator-level acceptance test, compilation, tomography, the calibration-based prediction models, the analysis, and every table and data figure. |
 | `requirements.txt` | Pinned package versions (Python 3.13). |
 | `data/tables/` | The records behind every table, figure, and number of the article (CSV and JSON), as written by the November 21, 2026 run that produced release v1.2. Files starting with `revision_` hold the revision analysis, files starting with `replication_` the registered replication. |
-| `data/hardware_jobs.csv` | Registry of all 40 physical jobs (27 confirmation, 10 replication, 3 development): job id, device, block, arm, timestamps, charged and estimated QPU seconds, and the calibration snapshots each job was compiled, submitted, and started under. |
+| `data/hardware_jobs.csv` | Registry of all 40 physical jobs (27 confirmation, 10 replication, 3 development): job id, device, block, arm, timestamps, charged and estimated QPU seconds, and the calibration snapshots each job was compiled, submitted, and started under. `submitted_utc` comes from the clock of the submitting computer, `running_utc` and `finished_utc` from IBM's, so the two can differ by a few seconds; in block R3, `running_utc` precedes `submitted_utc` by about 2 s. |
 | `data/verification.json` | Record of the restore-and-rerun reproducibility check of the release v1.0 archive (October 18–19, 2026). |
 | `data/raw/hardware_jobs/` | Raw record of every physical job, including the measured counts and the submitted circuits (QPY). |
 | `data/raw/calibrations/`, `data/raw/calibration_observations/` | Every calibration snapshot of the three processors used by the study (compile-time, pre-submission, and job-start). |
@@ -31,7 +31,7 @@ for the exact solution. The hardware work comprises 27 confirmation jobs on `ibm
 | `data/raw/configuration.json`, `data/raw/environment.json` | Run configuration and software environment of the archived run. |
 | `data/raw/portable_manifest.json` | SHA-256 of every file of the release v1.2 portable archive (see below); the files under `data/raw/` match it byte for byte, apart from the files listed only in `portable_manifest_v1.0.json`. |
 | `data/raw/portable_manifest_v1.0.json` | Manifest of the release v1.0 archive. Its 770 files that are not in the v1.2 archive, the records of the four reproduction runs on Linux of October 18–19, 2026, including the calibration observations those runs made, are kept unchanged. |
-| `figures/` | Figures 1–5 as written by the notebook (PDF and PNG). In the article the title lines are omitted, and Figures 2, 4, and 5 are redrawn at journal width from the same records (the panels of Figures 4 and 5 in two rows). |
+| `figures/` | Figures 1–7 of the article (PDF and PNG). Figure 1, the circuit schematic, is typeset from `Fig1_circuits.tex` (pdflatex with quantikz); Figures 2–7 are written by the notebook cell `journal_figures` from the records in `data/tables/` and, for Figure 3, the archived tomography record. |
 
 ## Reproducing the results
 
@@ -72,6 +72,10 @@ Result of blocks R1–R5: the decision cell of the confirmation campaign did not
 The archive of release v1.2 was written by running the cells of the notebook in order, with the wait for queued jobs
 in `journal_replication_run` set to 0 minutes because all jobs had finished; the copy of the notebook inside the
 archive records that setting.
+
+## Article figures
+
+The cell `journal_figures`, added on November 30, 2026, after release v1.2, draws Figures 2–7 of the article at the journal's text width from the tables written by the cells above it; it reads no device data and changes no record. Figure 6 uses the $10^4$-replicate intervals of `journal_revision_analysis`, and Figure 7 shows the registered replication block by block with the statistic of `journal_replication_report`. Release v1.2 does not contain this cell, and the draft figures of `journal_report` are unchanged.
 
 ## License
 

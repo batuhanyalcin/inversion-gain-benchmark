@@ -1,0 +1,41 @@
+% Fig. 1 of "Inversion Gain": circuit schematics (quantikz 1.0, pdflatex). Compile: pdflatex Fig1_circuits.tex
+\documentclass[border=1pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{quantikz2}
+% \ket is provided by quantikz
+\begin{document}
+\footnotesize
+\begin{minipage}{366pt}
+\textbf{(a)} HHL\par\vspace{1pt}
+\centering
+\begin{quantikz}[row sep={0.58cm,between origins}, column sep=0.26cm]
+\lstick{flag $\ket{0}$} & & & & \gate[2]{\mathrm{MUX}\,R_y(\theta_k)} & & & \meter{} & \rstick{keep $1$}\\
+\lstick{phase $\ket{0}^{\otimes m}$} & \qwbundle{m} & & \gate[2]{\mathrm{QPE}(U)} & & \gate[2]{\mathrm{QPE}^{\dagger}} & & \meter{} & \rstick{keep $0^m$}\\
+\lstick{system $\ket{0}^{\otimes n}$} & \qwbundle{n} & \gate{U_b} & & & & \gate{R_s} & \meter{} & \rstick{setting $s$}
+\end{quantikz}\par
+\raggedright
+$U=e^{2\pi i A t}$ with $t=1/(2\lambda_{\max})$, or $t=(2^m-1)/(2^m\lambda_{\max})$ for the top-bin scaling that puts $\lambda_{\max}$ on bin $2^m-1$; the multiplexed rotation sets $\sin(\theta_k/2)=C/\hat\lambda_k$ on retained bins $k$.
+
+\vspace{7pt}
+\textbf{(b)} QSVT with a coherent real part\par\vspace{1pt}
+\centering
+\begin{quantikz}[row sep={0.58cm,between origins}, column sep=0.2cm]
+\lstick{flag $\ket{0}$} & & \gate{H} & \gate[2]{\Phi_d} & & \gate[2]{\Phi_{d-1}} & \midstick[3,brackets=none]{$\cdots$} & & \gate[2]{\Phi_0} & \gate{H} & \meter{} & \rstick{keep $0$}\\
+\lstick{ancilla $\ket{0}$} & & & & \gate[2]{U_B} & & & \gate[2]{U_B} & & & \meter{} & \rstick{keep $0$}\\
+\lstick{system $\ket{0}^{\otimes n}$} & \qwbundle{n} & \gate{U_b} & & & & & & & \gate{R_s} & \meter{} & \rstick{setting $s$}
+\end{quantikz}\par
+\raggedright
+$U_B=\left(\begin{smallmatrix}B&S\\ S&-B\end{smallmatrix}\right)$ with $B=A/\lambda_{\max}$ and $S=\sqrt{I-B^2}$ is applied $d$ times; $\Phi_j=e^{i\phi_j Z\otimes Z}$ gives the two flag branches the phases $\pm\phi_j$, so flag outcome $0$ keeps the real part of the degree-$d$ polynomial.
+
+\vspace{7pt}
+\textbf{(c)} Common-preparation conditional tomography\par\vspace{1pt}
+\centering
+\begin{quantikz}[row sep={0.58cm,between origins}, column sep=0.3cm]
+\lstick{flag bits} & \gate[2]{\text{native preparation prefix}} & & \meter{} & \rstick{postselect}\\
+\lstick{system qubits} & & \gate{R_s} & \meter{} & \rstick{setting $s$}
+\end{quantikz}\par
+\raggedright
+The prefix is the transpiled solver, control, or calibration circuit without its terminal measurements; it is never retranspiled and is identical in every setting. $R_s$ uses only $R_z$ and $\sqrt{X}$ gates. Settings: all 9 for $n=2$, and the 14 and 41 with an even number of $Y$ axes for $n=3$ and 4 (Lemma~1).
+\end{minipage}
+\end{document}
